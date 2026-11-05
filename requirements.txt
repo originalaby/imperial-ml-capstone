@@ -1,0 +1,5 @@
+# Versions the analysis scripts were last run with.
+# If you use different versions, the GP fits (and so the suggested points) can shift slightly.
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
