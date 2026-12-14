@@ -208,6 +208,43 @@ def explained_by_source(X, y, src):
     return [(x, "+" if v > 0 else "-", np.log10(abs(v)), p) for x, v, p in zip(X, y, pred)]
 
 
+def fit_second_source(X, y, src, min_gap=20):
+    """Readings much stronger than the main source predicts (by more than `min_gap`
+    orders of magnitude) point to another source. Fit one with the same width."""
+    info = explained_by_source(X, y, src)
+    keep = [(x, a) for x, sign, a, p in info if a - p > min_gap]
+    if len(keep) < 3:
+        return None
+    U = np.array([x for x, _ in keep]); L = np.array([a for _, a in keep])
+    k = src["k"]
+
+    def resid(p):
+        P, cx, cy = p
+        return P - k * ((U[:, 0] - cx) ** 2 + (U[:, 1] - cy) ** 2) - L
+
+    best = None
+    for cx in np.linspace(0, 1, 11):
+        for cy in np.linspace(0, 1, 11):
+            r = least_squares(resid, [0, cx, cy], bounds=([-5, 0, 0], [5, 1, 1]))
+            if best is None or r.cost < best.cost:
+                best = r
+    P, cx, cy = best.x
+    return dict(centre=(cx, cy), peak=10 ** P, log_peak=P, readings=U, residuals=best.fun)
+
+
+def where_a_source_could_hide(X, y, k, beat, n_grid=201):
+    """Grid points where a source of the same width, strong enough to beat `beat`,
+    would still be consistent with every reading so far (each reading caps how strong
+    a nearby source can be). Returns those points and, for each, how strong it could be."""
+    g = np.linspace(0, 1, n_grid)
+    G = np.array([(a, b) for a in g for b in g])
+    L = np.log10(np.abs(y))
+    d2 = ((G[:, None, :] - X[None, :, :]) ** 2).sum(-1)
+    max_log_peak = (L[None, :] + k * d2).min(axis=1)
+    ok = max_log_peak > np.log10(beat)
+    return G[ok], max_log_peak[ok]
+
+
 # ---------------------------------------------------------------------------
 # Output
 # ---------------------------------------------------------------------------

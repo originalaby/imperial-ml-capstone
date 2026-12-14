@@ -14,20 +14,20 @@ The plan every weekly query follows. Each week I set every function's mode from 
 
 ## Plan
 
-E = explore, X = exploit, R = refine the best point. Weeks 1-5 are what was submitted; later weeks are the plan.
+E = explore, X = exploit, R = refine the best point. Weeks 1-9 are what was submitted; week 10 is in progress; later weeks are the plan.
 
 | Function | What we know | Rule | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 | W11 | W12 | W13 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Source found W3 (1.98); one reading implies a second source; W4 found nothing at (0.05, 0.55) | Multi-peak schedule from W4: alternate W6-8 | E | E | E | E | X | E | X | E | X | X | X | R | R |
-| 2 | Brief: noisy, local optima; good band at x1 = 0.7 is narrow (W2-W4 explorations poor) | 2 of 3 explore in W3-5; alternate W6-8 | X | E | E | E | X | E | X | E | X | X | X | R | R |
-| 3 | No hint; GP unreliable | Exploit; one check before W8 | X | X | X | X | X | E | X | X | X | X | X | R | R |
-| 4 | Brief: full of local optima; GP sees one broad hill; W3 and W4 explorations poor | 2 of 3 explore in W3-5; explore W6, then exploit (W8 changed to X) | X | X | E | E | X | E | X | X | X | X | X | R | R |
-| 5 | Brief: one peak; at the high corner from W4 (4,440) | Exploit throughout | X | X | X | X | X | X | X | X | X | X | X | R | R |
-| 6 | No hint; W4 exploration poor (-1.20) | Exploit; one check before W8 (moved to W4) | X | X | X | E | X | X | X | X | X | X | X | R | R |
-| 7 | Hyperparameters; second region found W2; W4 new region poor (0.30) | 2 of 3 explore in W3-5; alternate W6-8 | X | E | X | E | E | X | E | X | X | X | X | R | R |
-| 8 | Brief: local maximum is enough | Exploit; one-input tests allowed | X | X | X | X | X | X | X | X | X | X | X | R | R |
+| 1 | Solved: strong source at (0.628, 0.629), 2.00; weak negative source at (0.42, 0.42); both corners checked, nothing else can hide | Multi-peak schedule from W4: alternate W6-8 | E | E | E | E | X | E | X | E | X | X | X | R | R |
+| 2 | Brief: noisy, local optima; main band x1 = 0.7 reads 0.52-0.62; the 0.736 looks like a lucky draw | 2 of 3 explore in W3-5; alternate W6-8 | X | E | E | E | X | E | X | E | X | X | X | R | R |
+| 3 | Outputs negated side effects; best -0.00014; every direction tested so far is slightly worse | Exploit; one check before W8 | X | X | X | X | X | E | X | X | X | X | X | R | R |
+| 4 | Brief: full of local optima; noise-free; sharp peak, best 0.665 (W8), refined by line search | 2 of 3 explore in W3-5; explore W6, then exploit (W8 changed to X) | X | X | E | E | X | E | X | X | X | X | X | R | R |
+| 5 | Brief: one peak; at the high corner, rising faster with x1 (4,443.78 at x1 = 0.16) | Exploit throughout | X | X | X | X | X | X | X | X | X | X | X | R | R |
+| 6 | No hint; best -0.286 (W7) not repeated since; best point re-tested in W10 | Exploit; one check before W8 (moved to W4) | X | X | X | E | X | X | X | X | X | X | X | R | R |
+| 7 | Hyperparameters; best 2.98 (W8); W9 step towards x2 = 0 went too far | 2 of 3 explore in W3-5; alternate W6-8 | X | E | X | E | E | X | E | X | X | X | X | R | R |
+| 8 | A strong local maximum is enough; converged (changes in the fourth decimal) | Exploit; one-input tests allowed | X | X | X | X | X | X | X | X | X | X | X | R | R |
 
-**Decided in week 5:** Function 4 keeps its week 6 exploration, aimed at the largest unsampled gap, and exploits in week 8. If week 6 finds something, week 8 may switch back (flagged first).
+**Notes:** Decided (W5): Function 4 keeps its W6 exploration and exploits in W8. Reviewed after W6: the W6 gap search landed where the model predicted, so W8 stays as exploitation. W7 repeats F4's best point to test whether the peak is sharp or noisy. Confirmed in W7: F4 W8 stays as exploitation. W7 result: the repeat returned exactly the same value, so F4 is noise-free and its peak is sharp.
 
 ## Deviation log
 
@@ -40,3 +40,5 @@ E = explore, X = exploit, R = refine the best point. Weeks 1-5 are what was subm
 | 4 | 6 | Swapped the week 4 exploitation and week 5 exploration: the GP predicted no point better than the current best and its noise exceeded any remaining gain. Total explorations unchanged. Agreed before submitting. |
 | 5 | - | No deviations: every function follows the W5 column. |
 | 5 | 4 | Changed the plan for weeks 6-8: kept the W6 exploration but switched W8 to exploitation. Both explorations (W3 -9.07, W4 -12.16) landed where the GP predicted (leave-one-out 0.98), so further far queries mostly confirm the model. W6 still checks the largest unsampled gap because the brief warns of local optima. Agreed before week 6. |
+| 6 | 4 | Agreed and submitted: the exploration targets the most promising point among the big gaps (at least 0.40 from any data) rather than the single largest gap, a corner the model expects at about -30. Still an exploration week, as planned. |
+| 7 | 7 | Agreed: the exploration takes the far point with the best predicted value instead of the most optimistic one, because the optimistic pick (x2 near 0, x6 near 1) resembled the week 4 region that scored 0.30. Still an exploration week, as planned; swapping weeks 7 and 8 was considered and rejected. |
