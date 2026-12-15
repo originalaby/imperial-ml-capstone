@@ -4,16 +4,16 @@ Every weekly query with its prediction, result and reasoning. Generated from `tr
 
 ## Best value after each week
 
-| Function | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 7.71e-16 | 7.71e-16 | 1.98 | 1.98 | 1.998 | 1.998 | 1.998 | 1.998 | 1.998 |  |
-| 2 | 0.7362 | 0.7362 | 0.7362 | 0.7362 | 0.7362 | 0.7362 | 0.7362 | 0.7362 | 0.7362 |  |
-| 3 | -0.00664 | -0.00664 | -0.00014 | -0.00014 | -0.00014 | -0.00014 | -0.00014 | -0.00014 | -0.00014 |  |
-| 4 | 0.2335 | 0.6441 | 0.6441 | 0.6441 | 0.6441 | 0.6441 | 0.6441 | 0.6651 | 0.6651 |  |
-| 5 | 2,306.4 | 2,931.7 | 3,608.4 | 4,440.5 | 4,440.5 | 4,440.5 | 4,440.5 | 4,440.8 | 4,443.8 |  |
-| 6 | -0.6182 | -0.4888 | -0.4888 | -0.4888 | -0.473 | -0.473 | -0.2862 | -0.2862 | -0.2862 |  |
-| 7 | 1.71 | 2.016 | 2.016 | 2.016 | 2.016 | 2.669 | 2.669 | 2.985 | 2.985 |  |
-| 8 | 9.823 | 9.837 | 9.845 | 9.947 | 9.947 | 9.952 | 9.964 | 9.966 | 9.966 |  |
+| Function | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 | W11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 7.71e-16 | 7.71e-16 | 1.98 | 1.98 | 1.998 | 1.998 | 1.998 | 1.998 | 1.998 | 1.998 |  |
+| 2 | 0.7362 | 0.7362 | 0.7362 | 0.7362 | 0.7362 | 0.7362 | 0.7362 | 0.7362 | 0.7362 | 0.7362 |  |
+| 3 | -0.00664 | -0.00664 | -0.00014 | -0.00014 | -0.00014 | -0.00014 | -0.00014 | -0.00014 | -0.00014 | -0.00014 |  |
+| 4 | 0.2335 | 0.6441 | 0.6441 | 0.6441 | 0.6441 | 0.6441 | 0.6441 | 0.6651 | 0.6651 | 0.6674 |  |
+| 5 | 2,306.4 | 2,931.7 | 3,608.4 | 4,440.5 | 4,440.5 | 4,440.5 | 4,440.5 | 4,440.8 | 4,443.8 | 4,483.0 |  |
+| 6 | -0.6182 | -0.4888 | -0.4888 | -0.4888 | -0.473 | -0.473 | -0.2862 | -0.2862 | -0.2862 | -0.2862 |  |
+| 7 | 1.71 | 2.016 | 2.016 | 2.016 | 2.016 | 2.669 | 2.669 | 2.985 | 2.985 | 3.17 |  |
+| 8 | 9.823 | 9.837 | 9.845 | 9.947 | 9.947 | 9.952 | 9.964 | 9.966 | 9.966 | 9.966 |  |
 
 ## How well the predictions held up
 
@@ -28,19 +28,44 @@ Every weekly query with its prediction, result and reasoning. Generated from `tr
 | 7 | 5 of 7 | 3 |
 | 8 | 5 of 7 | 4 |
 | 9 | 6 of 7 | 2 |
+| 10 | 4 of 5 | 3 |
+
+## Week 11
+
+| Fn | Mode | Query | Predicted (range) | Actual | Vs prediction | New best? |
+|---|---|---|---|---|---|---|
+| 1 | Exploitation (refine) | `0.628540-0.628540` | 2 | pending |  |  |
+| 2 | Exploitation | `0.699000-0.559000` | 0.593 (0.454 to 0.731) | pending |  |  |
+| 3 | Exploitation (refine) | `0.515000-0.550000-0.450000` | -0.0005 | pending |  |  |
+| 4 | Exploitation (one-input probe) | `0.413100-0.426500-0.354600-0.426200` | 0.585 (0.431 to 0.739) | pending |  |  |
+| 5 | Exploitation (one-input step) | `0.640000-0.999999-0.999999-0.999999` | 4,586.0 (4,326.0 to 4,860.0) | pending |  |  |
+| 6 | Exploitation (third reading at best) | `0.535000-0.338000-0.601000-0.892000-0.000000` | -0.386 (-0.464 to -0.309) | pending |  |  |
+| 7 | Exploitation | `0.198000-0.117000-0.399000-0.295000-0.314000-0.680000` | 3.207 (3.091 to 3.327) | pending |  |  |
+| 8 | Exploitation | `0.146000-0.107000-0.123000-0.135000-0.999999-0.568000-0.240000-0.586000` | 9.966 (9.965 to 9.968) | pending |  |  |
+
+**Reasoning**
+
+- **Function 1.** Week 10's fitted peak gave 1.964, lower than the best (1.99763), so keeping the width fixed was wrong: the source is narrower than the full model said. With five readings near the top, the width can now be fitted too. That fit matches all five readings exactly and puts the peak at (0.62854, 0.62854) with a value of 2.000. This query goes there. Function 1 is solved; this is the last bit of refinement, worth about 0.1%.
+- **Function 2.** Week 10 in the main band gave 0.68, the highest reading there since the 0.736, and inside its range. The model's best guess for the band is about 0.59, with a lot of noise. This query sits right beside week 10's point, as another draw in the best part of the band. Only noise can beat 0.736.
+- **Function 3.** Week 10's x3 = 0.47 gave -0.019, so x3 = 0.45 is best in both directions, as are x2 = 0.55 and x1 near 0.52. The curve through the x1 tests puts the top at x1 = 0.515, a whisker from the best point. This query goes there. Function 3 is at its ceiling of about 0; any change will be tiny.
+- **Function 4.** Week 10 went to the top of the line search and gave 0.66738, a new best that matched the curve fit almost exactly (0.6673). The peak along that line is found. With three weeks left, the remaining question is whether the peak lies slightly off the line. This query nudges only x2 up by 0.005 from the best point. Function 4 is noise-free, so the result shows directly whether that direction helps.
+- **Function 5.** Week 10 at x1 = 0.32 gave 4,482.97, up 39 in one week and the biggest gain at the corner so far. The rise is steepening, and the model now agrees that it continues. The brief says the yield has a single peak, so the search is a line search along x1: this query doubles to x1 = 0.64. If it's higher, the peak lies beyond; if lower, weeks 12 and 13 narrow in between 0.32 and 0.64.
+- **Function 6.** Week 10's repeat of the best point gave -0.343, not the -0.286 from week 7, so Function 6 is noisy. Its two readings average -0.314, still the best spot found. The model's suggestions now point back to points already tested, which read -0.37 to -0.39. So this query takes a third reading at the best point, which has the highest average so far. Beating -0.286 needs some luck from the noise.
+- **Function 7.** Week 10 gave 3.17, a new best inside the predicted range, after the model reversed direction. The model's local best is another short step (0.04): x2 up to 0.12, x3 up to 0.40 and x6 down to 0.68. It predicts 3.21.
+- **Function 8.** Week 10 gave 9.96638, a hair below the best (9.96646): Function 8 has converged, with three readings in a row within 0.0001. This is another very short step (0.02) to the model's local best, predicted at 9.9665.
 
 ## Week 10
 
 | Fn | Mode | Query | Predicted (range) | Actual | Vs prediction | New best? |
 |---|---|---|---|---|---|---|
-| 1 | Exploitation (refine) | `0.629350-0.625930` | 2.035 | pending |  |  |
-| 2 | Exploitation | `0.699000-0.557000` | 0.572 (0.427 to 0.718) | pending |  |  |
-| 3 | Exploitation (one-input step) | `0.520000-0.550000-0.470000` | -0.00096 (-0.0046 to 0.0027) | pending |  |  |
-| 4 | Exploitation (line search) | `0.413100-0.421500-0.354600-0.426200` | 0.667 | pending |  |  |
-| 5 | Exploitation (one-input step) | `0.320000-0.999999-0.999999-0.999999` | 4,457.0 | pending |  |  |
-| 6 | Exploitation (repeat of best point) | `0.535000-0.338000-0.601000-0.892000-0.000000` | -0.396 (-0.479 to -0.314) | pending |  |  |
-| 7 | Exploitation | `0.204000-0.095000-0.369000-0.288000-0.313000-0.695000` | 3.08 (2.822 to 3.362) | pending |  |  |
-| 8 | Exploitation | `0.144000-0.115000-0.125000-0.142000-0.999999-0.574000-0.238000-0.585000` | 9.967 (9.964 to 9.969) | pending |  |  |
+| 1 | Exploitation (refine) | `0.629350-0.625930` | 2.035 | 1.964 | n/a | No |
+| 2 | Exploitation | `0.699000-0.557000` | 0.572 (0.427 to 0.718) | 0.6777 | Within | No |
+| 3 | Exploitation (one-input step) | `0.520000-0.550000-0.470000` | -0.00096 (-0.0046 to 0.0027) | -0.01879 | Below | No |
+| 4 | Exploitation (line search) | `0.413100-0.421500-0.354600-0.426200` | 0.667 | 0.6674 | n/a | Yes |
+| 5 | Exploitation (one-input step) | `0.320000-0.999999-0.999999-0.999999` | 4,457.0 | 4,483.0 | n/a | Yes |
+| 6 | Exploitation (repeat of best point) | `0.535000-0.338000-0.601000-0.892000-0.000000` | -0.396 (-0.479 to -0.314) | -0.3426 | Within | No |
+| 7 | Exploitation | `0.204000-0.095000-0.369000-0.288000-0.313000-0.695000` | 3.08 (2.822 to 3.362) | 3.17 | Within | Yes |
+| 8 | Exploitation | `0.144000-0.115000-0.125000-0.142000-0.999999-0.574000-0.238000-0.585000` | 9.967 (9.964 to 9.969) | 9.966 | Within | No |
 
 **Reasoning**
 

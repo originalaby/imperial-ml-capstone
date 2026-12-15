@@ -14,18 +14,18 @@ The plan every weekly query follows. Each week I set every function's mode from 
 
 ## Plan
 
-E = explore, X = exploit, R = refine the best point. Weeks 1-9 are what was submitted; week 10 is in progress; later weeks are the plan.
+E = explore, X = exploit, R = refine the best point. Weeks 1-10 are what was submitted; week 11 is in progress; later weeks are the plan.
 
 | Function | What we know | Rule | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 | W11 | W12 | W13 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Solved: strong source at (0.628, 0.629), 2.00; weak negative source at (0.42, 0.42); both corners checked, nothing else can hide | Multi-peak schedule from W4: alternate W6-8 | E | E | E | E | X | E | X | E | X | X | X | R | R |
+| 1 | Solved: strong source peak about 2.000 near (0.6285, 0.6285); weak negative source at (0.42, 0.42); no third source | Multi-peak schedule from W4: alternate W6-8 | E | E | E | E | X | E | X | E | X | X | X | R | R |
 | 2 | Brief: noisy, local optima; main band x1 = 0.7 reads 0.52-0.62; the 0.736 looks like a lucky draw | 2 of 3 explore in W3-5; alternate W6-8 | X | E | E | E | X | E | X | E | X | X | X | R | R |
-| 3 | Outputs negated side effects; best -0.00014; every direction tested so far is slightly worse | Exploit; one check before W8 | X | X | X | X | X | E | X | X | X | X | X | R | R |
-| 4 | Brief: full of local optima; noise-free; sharp peak, best 0.665 (W8), refined by line search | 2 of 3 explore in W3-5; explore W6, then exploit (W8 changed to X) | X | X | E | E | X | E | X | X | X | X | X | R | R |
-| 5 | Brief: one peak; at the high corner, rising faster with x1 (4,443.78 at x1 = 0.16) | Exploit throughout | X | X | X | X | X | X | X | X | X | X | X | R | R |
-| 6 | No hint; best -0.286 (W7) not repeated since; best point re-tested in W10 | Exploit; one check before W8 (moved to W4) | X | X | X | E | X | X | X | X | X | X | X | R | R |
-| 7 | Hyperparameters; best 2.98 (W8); W9 step towards x2 = 0 went too far | 2 of 3 explore in W3-5; alternate W6-8 | X | E | X | E | E | X | E | X | X | X | X | R | R |
-| 8 | A strong local maximum is enough; converged (changes in the fourth decimal) | Exploit; one-input tests allowed | X | X | X | X | X | X | X | X | X | X | X | R | R |
+| 3 | Solved: best -0.00014; every direction tested around the best point is worse | Exploit; one check before W8 | X | X | X | X | X | E | X | X | X | X | X | R | R |
+| 4 | Brief: full of local optima; noise-free; sharp peak; line search found 0.66738 (W10) | 2 of 3 explore in W3-5; explore W6, then exploit (W8 changed to X) | X | X | E | E | X | E | X | X | X | X | X | R | R |
+| 5 | Brief: one peak; at the corner, rising steeply with x1 (4,482.97 at x1 = 0.32) | Exploit throughout | X | X | X | X | X | X | X | X | X | X | X | R | R |
+| 6 | No hint; noisy: best point read -0.286 then -0.343 | Exploit; one check before W8 (moved to W4) | X | X | X | E | X | X | X | X | X | X | X | R | R |
+| 7 | Hyperparameters; best 3.17 (W10) | 2 of 3 explore in W3-5; alternate W6-8 | X | E | X | E | E | X | E | X | X | X | X | R | R |
+| 8 | Converged: three readings within 0.0001 of 9.9665 | Exploit; one-input tests allowed | X | X | X | X | X | X | X | X | X | X | X | R | R |
 
 **Notes:** Decided (W5): Function 4 keeps its W6 exploration and exploits in W8. Reviewed after W6: the W6 gap search landed where the model predicted, so W8 stays as exploitation. W7 repeats F4's best point to test whether the peak is sharp or noisy. Confirmed in W7: F4 W8 stays as exploitation. W7 result: the repeat returned exactly the same value, so F4 is noise-free and its peak is sharp.
 

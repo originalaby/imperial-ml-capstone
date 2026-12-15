@@ -35,15 +35,15 @@ The task is to find the maximum of eight unknown functions. I can't see their fo
 
 ## Results so far
 
-| Function | Initial best | Best after week 9 | Leave-one-out score (week 10) |
+| Function | Initial best | Best after week 10 | Leave-one-out score (week 11) |
 |---|---|---|---|
 | 1 | 7.7e-16 | 1.998 | n/a (source model) |
-| 2 | 0.611 | 0.736 | 0.37 |
+| 2 | 0.611 | 0.736 | 0.40 |
 | 3 | -0.0348 | -0.00014 | 0.16 |
-| 4 | -4.03 | 0.665 | 0.98 (misses the sharp peak) |
-| 5 | 1,089 | 4,443.8 | 0.85 |
-| 6 | -0.714 | -0.286 | 0.87 |
-| 7 | 1.365 | 2.985 | 0.78 |
+| 4 | -4.03 | 0.667 | 0.98 (misses the sharp peak) |
+| 5 | 1,089 | 4,483.0 | 0.85 |
+| 6 | -0.714 | -0.286 (noisy) | 0.88 |
+| 7 | 1.365 | 3.170 | 0.79 |
 | 8 | 9.599 | 9.966 | 0.99 |
 
 All eight functions have improved on their starting data. The full week-by-week record, with predictions, results and the reasoning for every query, is in `docs/tracker.md`, generated from `tracker/capstone_bo_tracker.xlsx`.
@@ -83,4 +83,4 @@ Each analysis script loads only the data available when that week's queries were
 
 ## Status
 
-Week 10 in progress; every function exploits, and weeks 12 and 13 refine the best points. Near the end, small curve fits to the readings closest to the best point (Functions 1, 4 and 5) have proved more useful than the GP, which smooths over sharp peaks. Function 6 repeats its best point in week 10 to test whether it was real or noise. Prediction calibration has improved: 6 of 7 results landed in range in week 9 (see `docs/tracker.md`).
+Week 11 in progress, the last exploitation week; weeks 12 and 13 refine. Functions 1, 3 and 8 are solved or converged. Function 5 is still rising steeply along x1 at its corner and has the most upside left. Week 10 showed Function 6 is noisy (its best point read -0.286, then -0.343), while Function 4 is noise-free and its line search landed on the predicted peak. Small curve fits to the readings nearest the best point (Functions 1, 3, 4 and 5) have proved more useful than the GP near sharp peaks.
